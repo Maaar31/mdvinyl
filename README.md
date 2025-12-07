@@ -46,10 +46,30 @@ npm install
 4. Remplissez le formulaire :
    - **App name** : `Spotify Live Vinyl` (ou le nom de votre choix)
    - **App description** : Description de votre choix
-   - **Website** : `http://localhost:5173` (pour le développement)
-   - **Redirect URI** : `http://localhost:5173` (important !)
+   - **Website** : `https://localhost:5173` ou votre URL de production
+   - **Redirect URI** : Voir les options ci-dessous ⚠️
    - Cochez les cases pour accepter les conditions
 5. Cliquez sur **"Save"**
+
+⚠️ **Important - Redirect URI HTTPS requis** : Spotify n'accepte que les URLs HTTPS. Pour le développement local, vous avez plusieurs options :
+
+**Option A : Utiliser ngrok (recommandé pour le développement)**
+1. Téléchargez et installez [ngrok](https://ngrok.com/download) (gratuit)
+2. Créez un compte gratuit sur ngrok.com (optionnel mais recommandé pour des URLs stables)
+3. Lancez votre app : `npm run dev` (dans un terminal)
+4. Dans un autre terminal, lancez : `ngrok http 5173`
+5. Copiez l'URL HTTPS fournie (ex: `https://abc123.ngrok-free.app`)
+6. Dans le Dashboard Spotify, ajoutez cette URL comme Redirect URI
+7. Utilisez cette URL dans votre fichier `.env` : `VITE_SPOTIFY_REDIRECT_URI=https://abc123.ngrok-free.app`
+8. **Note** : Avec un compte gratuit ngrok, l'URL change à chaque redémarrage. Pour une URL fixe, utilisez un plan payant ou l'Option B.
+
+**Option B : Utiliser une URL de production**
+- Si vous avez déjà un domaine avec HTTPS, utilisez-le
+- Exemple : `https://votre-domaine.com` ou `https://votre-app.vercel.app`
+- Déployez votre app sur Vercel/Netlify pour obtenir une URL HTTPS gratuite
+
+**Option C : Utiliser localhost avec HTTPS (avancé)**
+- Configurez un certificat SSL local (plus complexe, non recommandé)
 
 #### Étape 2 : Récupérer les credentials
 
@@ -69,21 +89,36 @@ cp .env.example .env
 
 ```env
 VITE_SPOTIFY_CLIENT_ID=votre_client_id_ici
-VITE_SPOTIFY_REDIRECT_URI=http://localhost:5173
+VITE_SPOTIFY_REDIRECT_URI=https://votre-url-https.com
 ```
 
 **Important** : 
 - Remplacez `votre_client_id_ici` par votre Client ID récupéré
-- Le `REDIRECT_URI` doit correspondre exactement à celui configuré dans le Dashboard Spotify
-- Pour la production, vous devrez ajouter l'URL de production dans le Dashboard Spotify
+- Le `REDIRECT_URI` doit être en **HTTPS** et correspondre exactement à celui configuré dans le Dashboard Spotify
+- Si vous utilisez ngrok, utilisez l'URL HTTPS fournie (ex: `https://abc123.ngrok.io`)
+- Pour la production, utilisez votre URL de production avec HTTPS
 
 ### 4. Lancer l'application
 
+**Si vous utilisez ngrok (recommandé pour le développement local) :**
+1. Lancez d'abord votre application :
+   ```bash
+   npm run dev
+   ```
+2. Dans un autre terminal, lancez ngrok :
+   ```bash
+   ngrok http 5173
+   ```
+3. Copiez l'URL HTTPS fournie par ngrok (ex: `https://abc123.ngrok.io`)
+4. Mettez à jour votre fichier `.env` avec cette URL
+5. Mettez à jour le Redirect URI dans le Dashboard Spotify avec cette URL
+6. Accédez à l'application via l'URL ngrok
+
+**Si vous utilisez une URL de production :**
 ```bash
 npm run dev
 ```
-
-L'application sera accessible sur `http://localhost:5173`
+Puis accédez à votre URL de production (qui doit pointer vers votre serveur local ou être déployée)
 
 ## 📖 Utilisation
 
@@ -138,6 +173,8 @@ mdvinyl/
 
 - Vérifiez que le `REDIRECT_URI` dans `.env` correspond exactement à celui du Dashboard Spotify
 - Assurez-vous que l'URL est bien ajoutée dans les "Redirect URIs" du Dashboard
+- **Important** : L'URL doit être en HTTPS (Spotify n'accepte pas HTTP)
+- Si vous utilisez ngrok, assurez-vous que l'URL ngrok est à jour (elle change à chaque redémarrage)
 
 ### Le vinyle ne tourne pas
 
