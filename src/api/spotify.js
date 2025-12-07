@@ -37,6 +37,11 @@ const generatePKCE = () => {
  */
 export const getAuthUrl = async () => {
   const clientId = import.meta.env.VITE_SPOTIFY_CLIENT_ID;
+  
+  if (!clientId || clientId === 'your_client_id_here') {
+    throw new Error('VITE_SPOTIFY_CLIENT_ID n\'est pas défini. Veuillez créer un fichier .env avec votre Client ID Spotify.');
+  }
+  
   const redirectUri = encodeURIComponent(import.meta.env.VITE_SPOTIFY_REDIRECT_URI || window.location.origin);
   const scopes = encodeURIComponent('user-read-currently-playing user-read-playback-state');
   
